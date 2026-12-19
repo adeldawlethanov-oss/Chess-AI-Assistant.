@@ -1,8 +1,10 @@
-import org.gradle.api.tasks.compile.JavaCompile
-
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
+}
+
+kotlin {
+    jvmToolchain(17)
 }
 
 android {
@@ -25,9 +27,4 @@ android {
     kotlinOptions {
         jvmTarget = "17"
     }
-}
-
-tasks.withType<JavaCompile>().configureEach {
-    sourceCompatibility = "17"
-    targetCompatibility = "17"
 }
